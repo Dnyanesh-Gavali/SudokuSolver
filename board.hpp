@@ -8,6 +8,7 @@
 struct Board
 {
     int grid[9][9] = {};
+    bool fixed[9][9] = {};
 
     void load(const std::string &puzzle)
     {
@@ -22,6 +23,12 @@ struct Board
             // puzzle[i] is char 0 to 9
             // puzzle[i] - '0' => '5' - '0' => 53-48 = 5;
             grid[row][col] = puzzle[i] - '0';
+            if (grid[row][col] != 0) {
+                fixed[row][col] = true;
+            }
+            else {
+                fixed[row][col] = false;
+            }
         }
     }
 

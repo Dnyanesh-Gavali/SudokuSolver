@@ -21,8 +21,15 @@ int main()
     board.print();
     SolverStats ss;
     
-    if (solveNaive(board, ss)) {
-        std::cout << "\nSolved!\n\n";
+    clearScreen();
+    enterAltScreen();
+    hideCursor();
+    bool solved = solveNaive(board, ss, true, 5);
+    showCursor();
+    exitAltScreen();
+
+    if (solved) {
+        std::cout << "Solved!\n\n";
         board.print();
         std::cout << "Recursive calls: " << ss.recursiveCalls << "\n";
         std::cout << "Backtracks:      " << ss.backtracks << "\n";
